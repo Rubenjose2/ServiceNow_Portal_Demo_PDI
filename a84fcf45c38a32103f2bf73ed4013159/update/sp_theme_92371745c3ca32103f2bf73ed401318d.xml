@@ -1,113 +1,113 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sp_theme">
     <sp_theme action="INSERT_OR_UPDATE">
-        <css_variables>/* --- TEMA PREMIUM HR MANAGER (Bigger Fonts Fix) --- */
-
-/* 1. PALETA DE COLORES */
-$primary: #137fec;
-$primary-hover: #1d4ed8;
-
-$bg-light: #f6f7f8;
-$bg-white: #ffffff;
-$bg-slate-50: #f8fafc;
-$bg-slate-100: #f1f5f9;
-
-$text-slate-900: #0f172a;
-$text-slate-700: #334155;
-$text-slate-500: #64748b;
-$text-slate-400: #94a3b8;
-
-$border-slate-200: #e2e8f0;
-
-/* Colores Semánticos */
-$color-danger-bg: #fee2e2;
-$color-danger-text: #b91c1c;
-$color-success-bg: #d1fae5;
-$color-success-text: #047857;
-$color-warning-bg: #ffedd5;
-$color-warning-text: #c2410c;
-$color-info-bg: #eff6ff;
-$color-info-text: #1d4ed8;
-
-/* 2. TIPOGRAFÍA - Ajuste de Tamaño Base */
-$font-family: 'Inter', sans-serif;
-$font-size-base: 16px;
-/* Aumentamos la base a 16px */
-
-/* 3. SOMBRAS Y BORDES */
-$shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-$radius-xl: 0.75rem;
-$radius-lg: 0.5rem;
-$radius-full: 9999px;
-
-/* 4. MEDIDAS */
-$sidebar-width: 256px;
-$header-height: 64px;
-
-/* --- ESTILOS GLOBALES --- */
-body {
-  background-color: $bg-light;
-  color: $text-slate-900;
-  font-family: $font-family;
-  font-size: $font-size-base;
-  /* Aplicamos el tamaño base */
-}
-
-/* Forzar tamaños en elementos comunes de SN que suelen ser pequeños (13px/14px) */
-p,
-span,
-div,
-a,
-li {
-  font-size: inherit;
-}
-
-/* Ajuste de Layout - INTENTO 4 (Sin duplicados) */
-/* Solo aplicamos margen al contenedor principal del cuerpo */
-main.body {
-  margin-left: 256px !important;
-  padding-top: 96px !important;
-  width: auto !important;
-}
-
-/* IMPORTANTE: Reseteamos los hijos para que no hereden el margen */
-section.page,
-.sp-page-root {
-  margin-left: 0 !important;
-  width: 100% !important;
-  padding: 0 !important;
-  /* Dejamos que el container maneje el padding interno */
-}
-
-/* Fix del container para que ocupe el ancho completo disponible */
-.container {
-  width: 100% !important;
-  max-width: 1400px;
-  /* Opcional: para que no se estire infinito en pantallas gigantes */
-  margin: 0 auto !important;
-  /* Centrado dentro del espacio disponible */
-  padding: 0 30px !important;
-}
-
-/* En móviles reseteamos normal */
-@media (max-width: 768px) {
-
-  main.body,
-  section.page,
-  .sp-page-root {
-    margin-left: 0 !important;
-    padding-top: 64px !important;
-    width: 100% !important;
-    max-width: 100% !important;
-  }
-}
-
-/* Utilidades Globales para Widgets */
-.card {
-  background-color: $bg-white;
-  border: 1px solid $border-slate-200;
-  border-radius: $radius-xl;
-  padding: 1.25rem;
-  box-shadow: $shadow-sm;
+        <css_variables>/* --- TEMA PREMIUM HR MANAGER (Bigger Fonts Fix) --- **/&#13;
+&#13;
+/* 1. PALETA DE COLORES */&#13;
+$primary: #137fec;&#13;
+$primary-hover: #1d4ed8;&#13;
+&#13;
+$bg-light: #f6f7f8;&#13;
+$bg-white: #ffffff;&#13;
+$bg-slate-50: #f8fafc;&#13;
+$bg-slate-100: #f1f5f9;&#13;
+&#13;
+$text-slate-900: #0f172a;&#13;
+$text-slate-700: #334155;&#13;
+$text-slate-500: #64748b;&#13;
+$text-slate-400: #94a3b8;&#13;
+&#13;
+$border-slate-200: #e2e8f0;&#13;
+&#13;
+/* Colores Semánticos */&#13;
+$color-danger-bg: #fee2e2;&#13;
+$color-danger-text: #b91c1c;&#13;
+$color-success-bg: #d1fae5;&#13;
+$color-success-text: #047857;&#13;
+$color-warning-bg: #ffedd5;&#13;
+$color-warning-text: #c2410c;&#13;
+$color-info-bg: #eff6ff;&#13;
+$color-info-text: #1d4ed8;&#13;
+&#13;
+/* 2. TIPOGRAFÍA - Ajuste de Tamaño Base */&#13;
+$font-family: 'Inter', sans-serif;&#13;
+$font-size-base: 16px;&#13;
+/* Aumentamos la base a 16px */&#13;
+&#13;
+/* 3. SOMBRAS Y BORDES */&#13;
+$shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);&#13;
+$radius-xl: 0.75rem;&#13;
+$radius-lg: 0.5rem;&#13;
+$radius-full: 9999px;&#13;
+&#13;
+/* 4. MEDIDAS */&#13;
+$sidebar-width: 256px;&#13;
+$header-height: 64px;&#13;
+&#13;
+/* --- ESTILOS GLOBALES --- */&#13;
+body {&#13;
+  background-color: $bg-light;&#13;
+  color: $text-slate-900;&#13;
+  font-family: $font-family;&#13;
+  font-size: $font-size-base;&#13;
+  /* Aplicamos el tamaño base */&#13;
+}&#13;
+&#13;
+/* Forzar tamaños en elementos comunes de SN que suelen ser pequeños (13px/14px) */&#13;
+p,&#13;
+span,&#13;
+div,&#13;
+a,&#13;
+li {&#13;
+  font-size: inherit;&#13;
+}&#13;
+&#13;
+/* Ajuste de Layout - INTENTO 4 (Sin duplicados) */&#13;
+/* Solo aplicamos margen al contenedor principal del cuerpo */&#13;
+main.body {&#13;
+  margin-left: 256px !important;&#13;
+  padding-top: 96px !important;&#13;
+  width: auto !important;&#13;
+}&#13;
+&#13;
+/* IMPORTANTE: Reseteamos los hijos para que no hereden el margen */&#13;
+section.page,&#13;
+.sp-page-root {&#13;
+  margin-left: 0 !important;&#13;
+  width: 100% !important;&#13;
+  padding: 0 !important;&#13;
+  /* Dejamos que el container maneje el padding interno */&#13;
+}&#13;
+&#13;
+/* Fix del container para que ocupe el ancho completo disponible */&#13;
+.container {&#13;
+  width: 100% !important;&#13;
+  max-width: 1400px;&#13;
+  /* Opcional: para que no se estire infinito en pantallas gigantes */&#13;
+  margin: 0 auto !important;&#13;
+  /* Centrado dentro del espacio disponible */&#13;
+  padding: 0 30px !important;&#13;
+}&#13;
+&#13;
+/* En móviles reseteamos normal */&#13;
+@media (max-width: 768px) {&#13;
+&#13;
+  main.body,&#13;
+  section.page,&#13;
+  .sp-page-root {&#13;
+    margin-left: 0 !important;&#13;
+    padding-top: 64px !important;&#13;
+    width: 100% !important;&#13;
+    max-width: 100% !important;&#13;
+  }&#13;
+}&#13;
+&#13;
+/* Utilidades Globales para Widgets */&#13;
+.card {&#13;
+  background-color: $bg-white;&#13;
+  border: 1px solid $border-slate-200;&#13;
+  border-radius: $radius-xl;&#13;
+  padding: 1.25rem;&#13;
+  box-shadow: $shadow-sm;&#13;
 }</css_variables>
         <footer/>
         <footer_fixed>true</footer_fixed>
@@ -118,14 +118,14 @@ section.page,
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2025-12-24 21:21:18</sys_created_on>
         <sys_id>92371745c3ca32103f2bf73ed401318d</sys_id>
-        <sys_mod_count>11</sys_mod_count>
+        <sys_mod_count>12</sys_mod_count>
         <sys_name>HR Manager Portal Theme</sys_name>
         <sys_package display_value="Demo Portal" source="x_1538111_demo_por">a84fcf45c38a32103f2bf73ed4013159</sys_package>
         <sys_policy/>
         <sys_scope display_value="Demo Portal">a84fcf45c38a32103f2bf73ed4013159</sys_scope>
         <sys_update_name>sp_theme_92371745c3ca32103f2bf73ed401318d</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2025-12-24 22:03:25</sys_updated_on>
+        <sys_updated_on>2026-01-05 20:14:48</sys_updated_on>
         <turn_off_scss_compilation>false</turn_off_scss_compilation>
     </sp_theme>
 </record_update>
