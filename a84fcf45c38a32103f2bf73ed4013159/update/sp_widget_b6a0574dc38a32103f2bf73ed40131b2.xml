@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function () {
+  /* widget controller */
+  var c = this;
+
+  console.log('Vertical Nav Loaded for user:', c.data.userName);
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>// Variables (Included locally to ensure widget works standalone)
+$primary: #137fec;
+$bg-white: #ffffff;
+$bg-slate-50: #f8fafc;
+$bg-slate-100: #f1f5f9;
+$text-slate-900: #0f172a;
+$text-slate-500: #64748b;
+$text-slate-400: #94a3b8;
+$border-slate-200: #e2e8f0;
+$radius-lg: 0.5rem;
+
+.sidebar {
+    width: 100%; // In SN layout, the container defines width usually, but we ensure it fills
+    height: 100vh; // Full height
+    background-color: $bg-white;
+    border-right: 1px solid $border-slate-200;
+    display: flex;
+    flex-direction: column;
+
+    // Fix for SN default styles overriding
+    box-sizing: border-box;
+
+    * {
+        box-sizing: border-box;
+    }
+
+    .sidebar-header {
+        height: 64px;
+        display: flex;
+        align-items: center;
+        padding: 0 1.5rem;
+        border-bottom: 1px solid $bg-slate-50;
+        flex-shrink: 0;
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: $primary;
+            font-weight: bold;
+            font-size: 1.125rem;
+
+            span.material-symbols-outlined {
+                font-size: 1.875rem;
+            }
+        }
+    }
+
+    .user-snippet {
+        margin: 1rem;
+        padding: 0.75rem;
+        background-color: $bg-slate-50;
+        border: 1px solid $bg-slate-100;
+        border-radius: $radius-lg;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+
+        .avatar-container {
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+
+            .avatar-img {
+                width: 100%;
+                height: 100%;
+                border-radius: 50%;
+                background-size: cover;
+                background-position: center;
+            }
+
+            .avatar-initials {
+                width: 100%;
+                height: 100%;
+                border-radius: 50%;
+                background: $primary;
+                color: white;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: bold;
+            }
+        }
+
+        .info {
+            overflow: hidden;
+
+            h1 {
+                margin: 0;
+                font-size: 0.875rem;
+                font-weight: 600;
+                color: $text-slate-900;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            p {
+                margin: 0;
+                font-size: 0.75rem;
+                color: $text-slate-500;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+        }
+    }
+
+    nav {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        padding: 0 1rem;
+        margin-top: 1rem;
+        overflow-y: auto;
+
+        .nav-section-title {
+            padding: 0 0.75rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: $text-slate-400;
+            margin-bottom: 0.5rem;
+        }
+
+        a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.625rem 0.75rem;
+            border-radius: $radius-lg;
+            text-decoration: none;
+            color: $text-slate-500;
+            font-weight: 500;
+            transition: all 0.2s;
+
+            &amp;:hover {
+                background-color: $bg-slate-100;
+                color: $text-slate-700;
+            }
+
+            &amp;.active {
+                background-color: rgba($primary, 0.1);
+                color: $primary;
+            }
+
+            .material-symbols-outlined {
+                font-size: 1.25rem;
+            }
+        }
+    }
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>vertical-navigation</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>Vertical Navigation</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function () {
+
+  var user = gs.getUser();
+  data.userName = user.getDisplayName();
+
+  // Fix: gs.getUser().getTitle() is not supported in Scoped Apps. 
+  // We query sys_user directly using GlideRecord.
+  var sysUserGR = new GlideRecord('sys_user');
+  if (sysUserGR.get(gs.getUserID())) {
+    data.title = sysUserGR.getValue('title') || "Gerente de RRHH";
+  } else {
+    data.title = "Gerente de RRHH";
+  }
+
+  data.initials = user.getFirstName().substring(0, 1) + user.getLastName().substring(0, 1);
+  data.userPhoto = ""; // Placeholder for now
+  data.activePage = $sp.getParameter('id') || 'dashboard';
+
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-24 20:53:00</sys_created_on>
+        <sys_id>b6a0574dc38a32103f2bf73ed40131b2</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_name>Vertical Navigation</sys_name>
+        <sys_package display_value="Demo Portal" source="x_1538111_demo_por">a84fcf45c38a32103f2bf73ed4013159</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Demo Portal">a84fcf45c38a32103f2bf73ed4013159</sys_scope>
+        <sys_update_name>sp_widget_b6a0574dc38a32103f2bf73ed40131b2</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-24 21:49:08</sys_updated_on>
+        <template><![CDATA[<aside class="sidebar">
+    <div class="sidebar-header">
+        <div class="brand">
+            <span class="material-symbols-outlined">hub</span>
+            ServiceNow HR
+        </div>
+    </div>
+
+    <div class="user-snippet">
+        <div class="avatar-container">
+            <div class="avatar-img" ng-if="c.data.userPhoto"
+                ng-style="{'background-image': 'url(' + c.data.userPhoto + ')'}"></div>
+            <div class="avatar-initials" ng-if="!c.data.userPhoto">{{c.data.initials}}</div>
+        </div>
+        <div class="info">
+            <h1>{{c.data.userName}}</h1>
+            <p>{{c.data.title}}</p>
+        </div>
+    </div>
+
+    <nav>
+        <div class="nav-section-title">Menu Principal</div>
+        <!-- Enlaces reales. Ajustar el 'id=' a la pagina real que crees luego -->
+        <a href="?id=hr_manager_dashboard" ng-class="{'active': c.data.activePage === 'dashboard'}">
+            <span class="material-symbols-outlined">dashboard</span>
+            Dashboard
+        </a>
+        <a href="?id=my_team">
+            <span class="material-symbols-outlined">groups</span>
+            Mi Equipo
+        </a>
+        <a href="?id=reports">
+            <span class="material-symbols-outlined">analytics</span>
+            Reportes
+        </a>
+        <a href="?id=hiring">
+            <span class="material-symbols-outlined">work</span>
+            Reclutamiento
+        </a>
+
+        <div class="nav-section-title" style="margin-top: 1.5rem">Sistema</div>
+        <a href="?id=user_profile">
+            <span class="material-symbols-outlined">settings</span>
+            Configuración
+        </a>
+    </nav>
+</aside>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>b6a0574dc38a32103f2bf73ed40131b2</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-24 20:52:59</sys_created_on>
+        <sys_id>ecd093c9c38a32103f2bf73ed4013162</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-24 20:52:59</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_container">
+    <sp_container action="DELETE">
+        <background_color/>
+        <background_image/>
+        <background_style>default</background_style>
+        <bootstrap_alt>false</bootstrap_alt>
+        <class_name/>
+        <container_class_name/>
+        <name>HR Manager Dashboard - Container 2</name>
+        <order>2</order>
+        <semantic_tag/>
+        <sp_page display_value="hr_manager_dashboard">d8051b81c3ca32103f2bf73ed40131e7</sp_page>
+        <subheader>false</subheader>
+        <sys_class_name>sp_container</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-24 21:18:04</sys_created_on>
+        <sys_id>77865741c3ca32103f2bf73ed4013132</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>HR Manager Dashboard - Container 2</sys_name>
+        <sys_package display_value="Demo Portal" source="x_1538111_demo_por">a84fcf45c38a32103f2bf73ed4013159</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Demo Portal">a84fcf45c38a32103f2bf73ed4013159</sys_scope>
+        <sys_update_name>sp_container_77865741c3ca32103f2bf73ed4013132</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-24 21:18:04</sys_updated_on>
+        <title/>
+        <width>container</width>
+    </sp_container>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Demo Portal">a84fcf45c38a32103f2bf73ed4013159</application>
+        <file_path/>
+        <instance_id>5a0093f51b924250c82acb7b234bcb42</instance_id>
+        <instance_name>dev272280</instance_name>
+        <name>sp_container_77865741c3ca32103f2bf73ed4013132</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_container"><sp_container action="INSERT_OR_UPDATE"><background_color/><background_image/><background_style>default</background_style><bootstrap_alt>false</bootstrap_alt><class_name/><container_class_name/><name>HR Manager Dashboard - Container 2</name><order>2</order><semantic_tag/><sp_page display_value="hr_manager_dashboard">d8051b81c3ca32103f2bf73ed40131e7</sp_page><subheader>false</subheader><sys_class_name>sp_container</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2025-12-24 21:18:04</sys_created_on><sys_id>77865741c3ca32103f2bf73ed4013132</sys_id><sys_mod_count>0</sys_mod_count><sys_name>HR Manager Dashboard - Container 2</sys_name><sys_package display_value="Demo Portal" source="x_1538111_demo_por">a84fcf45c38a32103f2bf73ed4013159</sys_package><sys_policy/><sys_scope display_value="Demo Portal">a84fcf45c38a32103f2bf73ed4013159</sys_scope><sys_update_name>sp_container_77865741c3ca32103f2bf73ed4013132</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2025-12-24 21:18:04</sys_updated_on><title/><width>container</width></sp_container></record_update>]]></payload>
+        <payload_hash>47778329</payload_hash>
+        <record_name>HR Manager Dashboard - Container 2</record_name>
+        <reverted_from/>
+        <source>f84f0bc9c38a32103f2bf73ed40131a8</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-24 21:18:04</sys_created_on>
+        <sys_id>37865741c3ca32103f2bf73ed4013134</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19b5239e3420000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-24 21:18:04</sys_updated_on>
+        <type>Container</type>
+        <update_guid>3b865741cdca3210079a98f88c07ed33</update_guid>
+        <update_guid_history>3b865741cdca3210079a98f88c07ed33:47778329</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="HR Manager Dashboard - Container 2">2996dfc1c3ca32103f2bf73ed401310d</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-24 21:18:11</sys_created_on>
+        <sys_db_object display_value="" name="sp_container">sp_container</sys_db_object>
+        <sys_id>1066a413eeaa45749eef60d133b5d264</sys_id>
+        <sys_metadata>77865741c3ca32103f2bf73ed4013132</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>HR Manager Dashboard - Container 2</sys_name>
+        <sys_package display_value="Demo Portal" source="x_1538111_demo_por">a84fcf45c38a32103f2bf73ed4013159</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Demo Portal">a84fcf45c38a32103f2bf73ed4013159</sys_scope>
+        <sys_scope_delete display_value="">620150dbbb1a481cb40a31efaf989fa1</sys_scope_delete>
+        <sys_update_name>sp_container_77865741c3ca32103f2bf73ed4013132</sys_update_name>
+        <sys_update_version display_value="sp_container_77865741c3ca32103f2bf73ed4013132">37865741c3ca32103f2bf73ed4013134</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-24 21:18:11</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

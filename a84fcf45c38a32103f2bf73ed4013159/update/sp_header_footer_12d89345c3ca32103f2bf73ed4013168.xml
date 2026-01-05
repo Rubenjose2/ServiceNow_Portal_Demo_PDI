@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_header_footer">
+    <sp_header_footer action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function () {
+  var c = this;
+  c.toggleSidebar = function () { console.log('Toggle'); };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>$primary: #137fec;
+$header-height: 64px;
+$sidebar-width: 256px;
+$bg-white: #ffffff;
+$border-color: #e2e8f0;
+
+.shell-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: $sidebar-width;
+    z-index: 100;
+}
+
+.top-header {
+    position: fixed;
+    top: 0;
+    left: $sidebar-width;
+    right: 0;
+    height: $header-height;
+    background-color: $bg-white;
+    border-bottom: 1px solid $border-color;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+    z-index: 90;
+}
+
+.search-bar {
+    position: relative;
+    max-width: 400px;
+    width: 100%;
+
+    .icon {
+        position: absolute;
+        left: 0.75rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #94a3b8;
+    }
+
+    input {
+        width: 100%;
+        padding: 0.5rem 0.75rem 0.5rem 2.5rem;
+        border: none;
+        border-radius: 0.5rem;
+        background-color: #f1f5f9;
+        outline: none;
+    }
+}
+
+.actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+
+    .btn-icon {
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: #64748b;
+        position: relative;
+    }
+
+    .notification-dot {
+        position: absolute;
+        top: 2px;
+        right: 2px;
+        width: 8px;
+        height: 8px;
+        background: #ef4444;
+        border-radius: 50%;
+    }
+
+    .avatar-circle {
+        width: 32px;
+        height: 32px;
+        background: $primary;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+    }
+}
+
+@media (max-width: 768px) {
+    .shell-sidebar {
+        display: none;
+    }
+
+    .top-header {
+        left: 0;
+    }
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>hr-manager-header</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>HRManagerHeader</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function () {
+
+  var user = gs.getUser();
+  data.initials = user.getFirstName().substring(0, 1) + user.getLastName().substring(0, 1);
+
+  // WIDGET EMBED
+  // Make sure this ID 'vertical-navigation' is correct!
+  data.sidebarWidget = $sp.getWidget('vertical-navigation', {});
+
+})();]]></script>
+        <servicenow>false</servicenow>
+        <static>false</static>
+        <sys_class_name>sp_header_footer</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-24 21:28:29</sys_created_on>
+        <sys_id>12d89345c3ca32103f2bf73ed4013168</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_name>HRManagerHeader</sys_name>
+        <sys_package display_value="Demo Portal" source="x_1538111_demo_por">a84fcf45c38a32103f2bf73ed4013159</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Demo Portal">a84fcf45c38a32103f2bf73ed4013159</sys_scope>
+        <sys_update_name>sp_header_footer_12d89345c3ca32103f2bf73ed4013168</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-24 21:29:14</sys_updated_on>
+        <template><![CDATA[<div class="hr-manager-shell">
+    <!-- Sidebar -->
+    <div class="shell-sidebar">
+        <sp-widget widget="data.sidebarWidget"></sp-widget>
+    </div>
+
+    <!-- Top Header -->
+    <header class="top-header">
+        <button class="mobile-toggle" ng-click="c.toggleSidebar()">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+
+        <div class="search-bar">
+            <span class="material-symbols-outlined icon">search</span>
+            <input type="text" placeholder="Buscar empleados..." ng-model="c.searchTerm">
+        </div>
+
+        <div class="actions">
+            <button class="btn-icon">
+                <span class="material-symbols-outlined">notifications</span>
+                <span class="notification-dot"></span>
+            </button>
+            <div class="user-profile">
+                <div class="avatar-circle">{{c.data.initials}}</div>
+            </div>
+        </div>
+    </header>
+</div>]]></template>
+    </sp_header_footer>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>12d89345c3ca32103f2bf73ed4013168</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-24 21:28:24</sys_created_on>
+        <sys_id>d3e853c5c3ca32103f2bf73ed4013188</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-24 21:28:24</sys_updated_on>
+        <table>sp_header_footer</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

@@ -1,0 +1,444 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="DELETE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function () {
+  /* widget controller */
+  var c = this;
+
+  c.toggleSidebar = function () {
+    // Logic for mobile sidebar toggle would go here
+    console.log('Toggle sidebar');
+  };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>// Variables
+$primary: #137fec;
+$header-height: 64px;
+$sidebar-width: 256px;
+$bg-white: #ffffff;
+$border-color: #e2e8f0;
+
+.hr-manager-shell {
+    // This widget acts as the container for fixed elements
+}
+
+.shell-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: $sidebar-width;
+    z-index: 100;
+    // ensure it sits above standard content but below some SN distinct modals if needed
+}
+
+.top-header {
+    position: fixed;
+    top: 0;
+    left: $sidebar-width; // Push it to the right of the sidebar
+    right: 0;
+    height: $header-height;
+    background-color: $bg-white;
+    border-bottom: 1px solid $border-color;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+    z-index: 90; // Below sidebar level if overlapping, but sidebar assumes left space
+
+    // Transition for responsive if we add it later
+    transition: left 0.3s;
+}
+
+// Search
+.search-bar {
+    position: relative;
+    max-width: 400px;
+    width: 100%;
+
+    .icon {
+        position: absolute;
+        left: 0.75rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #94a3b8;
+    }
+
+    input {
+        width: 100%;
+        padding: 0.5rem 0.75rem 0.5rem 2.5rem;
+        border: none;
+        border-radius: 0.5rem;
+        background-color: #f1f5f9;
+        outline: none;
+
+        &amp;:focus {
+            box-shadow: 0 0 0 2px rgba($primary, 0.3);
+        }
+    }
+}
+
+// Actions
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    .btn-icon {
+        background: none;
+        border: none;
+        position: relative;
+        cursor: pointer;
+        color: #64748b;
+
+        .notification-dot {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+        }
+    }
+
+    .avatar-circle {
+        width: 32px;
+        height: 32px;
+        background: $primary;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 0.8rem;
+    }
+}
+
+// Responsive: Hide sidebar on mobile (Mockup logic)
+@media (max-width: 768px) {
+    .shell-sidebar {
+        display: none;
+    }
+
+    // Or transform: translateX(-100%)
+    .top-header {
+        left: 0;
+    }
+}
+
+// IMPORTANT: 
+// This CSS creates the header/sidebar, but the Main Content of the page 
+// will still be behind it unless we add global padding. 
+// In the Portal Theme CSS, you should add: 
+// main.body { margin-left: 256px; padding-top: 64px; }</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description>This one is the top header </description>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>hr-manager-header</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>HR Manager Header</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function () {
+
+  var user = gs.getUser();
+  data.initials = user.getFirstName().substring(0, 1) + user.getLastName().substring(0, 1);
+
+  // EMBED SIDEBAR WIDGET
+  // IMPORTANT: Replace 'x_1538111_demo_por_vertical_navigation' with the ACTUAL ID of the widget you created in the previous step.
+  // You can find the ID in the Widget Editor or by looking at the URL parameters when editing it.
+  var sidebarWidgetId = 'vertical-navigation'; // Update this if needed!
+
+  // If we can't find it easily by ID, we might need to look it up, but usually ID is best.
+  data.sidebarWidget = $sp.getWidget(sidebarWidgetId, {});
+
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-24 21:06:51</sys_created_on>
+        <sys_id>c4e39341c3ca32103f2bf73ed40131bb</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_name>HR Manager Header</sys_name>
+        <sys_package display_value="Demo Portal" source="x_1538111_demo_por">a84fcf45c38a32103f2bf73ed4013159</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Demo Portal">a84fcf45c38a32103f2bf73ed4013159</sys_scope>
+        <sys_update_name>sp_widget_c4e39341c3ca32103f2bf73ed40131bb</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-24 21:10:18</sys_updated_on>
+        <template><![CDATA[<div class="hr-manager-shell">
+    <!-- 1. The Sidebar (Embeds the VerticalNavigation widget) -->
+    <div class="shell-sidebar">
+        <!-- IMPORTANT: Ensure 'vertical_navigation' matches the ID of the widget you created earlier -->
+        <sp-widget widget="data.sidebarWidget"></sp-widget>
+    </div>
+
+    <!-- 2. The Top Header -->
+    <header class="top-header">
+        <!-- Mobile Toggle -->
+        <button class="mobile-toggle" ng-click="c.toggleSidebar()">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+
+        <!-- Search Bar -->
+        <div class="search-bar">
+            <span class="material-symbols-outlined icon">search</span>
+            <input type="text" placeholder="Buscar empleados, solicitudes..." ng-model="c.searchTerm">
+        </div>
+
+        <!-- Right Actions -->
+        <div class="actions">
+            <button class="btn-icon">
+                <span class="material-symbols-outlined">notifications</span>
+                <span class="notification-dot"></span>
+            </button>
+
+            <div class="user-profile">
+                <div class="avatar-circle">{{c.data.initials}}</div>
+            </div>
+        </div>
+    </header>
+</div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="DELETE">
+        <id>c4e39341c3ca32103f2bf73ed40131bb</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-24 21:06:50</sys_created_on>
+        <sys_id>97f3df8dc38a32103f2bf73ed4013128</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-24 21:06:50</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Demo Portal">a84fcf45c38a32103f2bf73ed4013159</application>
+        <file_path/>
+        <instance_id>5a0093f51b924250c82acb7b234bcb42</instance_id>
+        <instance_name>dev272280</instance_name>
+        <name>sp_widget_c4e39341c3ca32103f2bf73ed40131bb</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sp_widget"&gt;&lt;sp_widget action="INSERT_OR_UPDATE"&gt;&lt;category&gt;custom&lt;/category&gt;&lt;client_script&gt;&lt;![CDATA[api.controller = function () {
+  /* widget controller */
+  var c = this;
+
+  c.toggleSidebar = function () {
+    // Logic for mobile sidebar toggle would go here
+    console.log('Toggle sidebar');
+  };
+};]]&gt;&lt;/client_script&gt;&lt;controller_as&gt;c&lt;/controller_as&gt;&lt;css&gt;// Variables
+$primary: #137fec;
+$header-height: 64px;
+$sidebar-width: 256px;
+$bg-white: #ffffff;
+$border-color: #e2e8f0;
+
+.hr-manager-shell {
+    // This widget acts as the container for fixed elements
+}
+
+.shell-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: $sidebar-width;
+    z-index: 100;
+    // ensure it sits above standard content but below some SN distinct modals if needed
+}
+
+.top-header {
+    position: fixed;
+    top: 0;
+    left: $sidebar-width; // Push it to the right of the sidebar
+    right: 0;
+    height: $header-height;
+    background-color: $bg-white;
+    border-bottom: 1px solid $border-color;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+    z-index: 90; // Below sidebar level if overlapping, but sidebar assumes left space
+
+    // Transition for responsive if we add it later
+    transition: left 0.3s;
+}
+
+// Search
+.search-bar {
+    position: relative;
+    max-width: 400px;
+    width: 100%;
+
+    .icon {
+        position: absolute;
+        left: 0.75rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #94a3b8;
+    }
+
+    input {
+        width: 100%;
+        padding: 0.5rem 0.75rem 0.5rem 2.5rem;
+        border: none;
+        border-radius: 0.5rem;
+        background-color: #f1f5f9;
+        outline: none;
+
+        &amp;amp;:focus {
+            box-shadow: 0 0 0 2px rgba($primary, 0.3);
+        }
+    }
+}
+
+// Actions
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    .btn-icon {
+        background: none;
+        border: none;
+        position: relative;
+        cursor: pointer;
+        color: #64748b;
+
+        .notification-dot {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+        }
+    }
+
+    .avatar-circle {
+        width: 32px;
+        height: 32px;
+        background: $primary;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 0.8rem;
+    }
+}
+
+// Responsive: Hide sidebar on mobile (Mockup logic)
+@media (max-width: 768px) {
+    .shell-sidebar {
+        display: none;
+    }
+
+    // Or transform: translateX(-100%)
+    .top-header {
+        left: 0;
+    }
+}
+
+// IMPORTANT: 
+// This CSS creates the header/sidebar, but the Main Content of the page 
+// will still be behind it unless we add global padding. 
+// In the Portal Theme CSS, you should add: 
+// main.body { margin-left: 256px; padding-top: 64px; }&lt;/css&gt;&lt;data_table&gt;sp_instance&lt;/data_table&gt;&lt;demo_data/&gt;&lt;description&gt;This one is the top header &lt;/description&gt;&lt;docs/&gt;&lt;field_list/&gt;&lt;has_preview&gt;false&lt;/has_preview&gt;&lt;id&gt;hr-manager-header&lt;/id&gt;&lt;internal&gt;false&lt;/internal&gt;&lt;link&gt;&lt;![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]&gt;&lt;/link&gt;&lt;name&gt;HR Manager Header&lt;/name&gt;&lt;option_schema/&gt;&lt;public&gt;false&lt;/public&gt;&lt;roles/&gt;&lt;script&gt;&lt;![CDATA[(function () {
+
+  var user = gs.getUser();
+  data.initials = user.getFirstName().substring(0, 1) + user.getLastName().substring(0, 1);
+
+  // EMBED SIDEBAR WIDGET
+  // IMPORTANT: Replace 'x_1538111_demo_por_vertical_navigation' with the ACTUAL ID of the widget you created in the previous step.
+  // You can find the ID in the Widget Editor or by looking at the URL parameters when editing it.
+  var sidebarWidgetId = 'vertical-navigation'; // Update this if needed!
+
+  // If we can't find it easily by ID, we might need to look it up, but usually ID is best.
+  data.sidebarWidget = $sp.getWidget(sidebarWidgetId, {});
+
+})();]]&gt;&lt;/script&gt;&lt;servicenow&gt;false&lt;/servicenow&gt;&lt;sys_class_name&gt;sp_widget&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2025-12-24 21:06:51&lt;/sys_created_on&gt;&lt;sys_id&gt;c4e39341c3ca32103f2bf73ed40131bb&lt;/sys_id&gt;&lt;sys_mod_count&gt;5&lt;/sys_mod_count&gt;&lt;sys_name&gt;HR Manager Header&lt;/sys_name&gt;&lt;sys_package display_value="Demo Portal" source="x_1538111_demo_por"&gt;a84fcf45c38a32103f2bf73ed4013159&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Demo Portal"&gt;a84fcf45c38a32103f2bf73ed4013159&lt;/sys_scope&gt;&lt;sys_update_name&gt;sp_widget_c4e39341c3ca32103f2bf73ed40131bb&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2025-12-24 21:10:18&lt;/sys_updated_on&gt;&lt;template&gt;&lt;![CDATA[&lt;div class="hr-manager-shell"&gt;
+    &lt;!-- 1. The Sidebar (Embeds the VerticalNavigation widget) --&gt;
+    &lt;div class="shell-sidebar"&gt;
+        &lt;!-- IMPORTANT: Ensure 'vertical_navigation' matches the ID of the widget you created earlier --&gt;
+        &lt;sp-widget widget="data.sidebarWidget"&gt;&lt;/sp-widget&gt;
+    &lt;/div&gt;
+
+    &lt;!-- 2. The Top Header --&gt;
+    &lt;header class="top-header"&gt;
+        &lt;!-- Mobile Toggle --&gt;
+        &lt;button class="mobile-toggle" ng-click="c.toggleSidebar()"&gt;
+            &lt;span class="material-symbols-outlined"&gt;menu&lt;/span&gt;
+        &lt;/button&gt;
+
+        &lt;!-- Search Bar --&gt;
+        &lt;div class="search-bar"&gt;
+            &lt;span class="material-symbols-outlined icon"&gt;search&lt;/span&gt;
+            &lt;input type="text" placeholder="Buscar empleados, solicitudes..." ng-model="c.searchTerm"&gt;
+        &lt;/div&gt;
+
+        &lt;!-- Right Actions --&gt;
+        &lt;div class="actions"&gt;
+            &lt;button class="btn-icon"&gt;
+                &lt;span class="material-symbols-outlined"&gt;notifications&lt;/span&gt;
+                &lt;span class="notification-dot"&gt;&lt;/span&gt;
+            &lt;/button&gt;
+
+            &lt;div class="user-profile"&gt;
+                &lt;div class="avatar-circle"&gt;{{c.data.initials}}&lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/header&gt;
+&lt;/div&gt;]]&gt;&lt;/template&gt;&lt;/sp_widget&gt;&lt;sys_es_latest_script action="INSERT_OR_UPDATE"&gt;&lt;id&gt;c4e39341c3ca32103f2bf73ed40131bb&lt;/id&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2025-12-24 21:06:50&lt;/sys_created_on&gt;&lt;sys_id&gt;97f3df8dc38a32103f2bf73ed4013128&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2025-12-24 21:06:50&lt;/sys_updated_on&gt;&lt;table&gt;sp_widget&lt;/table&gt;&lt;use_es_latest&gt;true&lt;/use_es_latest&gt;&lt;/sys_es_latest_script&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>1537352942</payload_hash>
+        <record_name>HR Manager Header</record_name>
+        <reverted_from/>
+        <source>f84f0bc9c38a32103f2bf73ed40131a8</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-24 21:10:18</sys_created_on>
+        <sys_id>4ac4db41c3ca32103f2bf73ed4013135</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19b5232c7400000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-24 21:10:18</sys_updated_on>
+        <type>Widget</type>
+        <update_guid>42c4db41a2ca3210480a5d09a4687635</update_guid>
+        <update_guid_history>42c4db41a2ca3210480a5d09a4687635:1537352942,4454db413aca32103d585a4d3903472f:-830019002,f744134135ca321074a032614f4651db:1490393761,db445b01edca32101a53a9ce2e6be67c:-2098199307,66445b0104ca3210f6e4f22fa08e1a78:-1064363195,abf3df0d0d8a32107e4017f2afb559b9:1380701477</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="HR Manager Header">bdb85f45c3ca32103f2bf73ed40131ef</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-24 21:27:29</sys_created_on>
+        <sys_db_object display_value="" name="sp_widget">sp_widget</sys_db_object>
+        <sys_id>0a9b1b44adcd4626a0964c0ce29f37c4</sys_id>
+        <sys_metadata>c4e39341c3ca32103f2bf73ed40131bb</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>HR Manager Header</sys_name>
+        <sys_package display_value="Demo Portal" source="x_1538111_demo_por">a84fcf45c38a32103f2bf73ed4013159</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Demo Portal">a84fcf45c38a32103f2bf73ed4013159</sys_scope>
+        <sys_scope_delete display_value="">620150dbbb1a481cb40a31efaf989fa1</sys_scope_delete>
+        <sys_update_name>sp_widget_c4e39341c3ca32103f2bf73ed40131bb</sys_update_name>
+        <sys_update_version display_value="sp_widget_c4e39341c3ca32103f2bf73ed40131bb">4ac4db41c3ca32103f2bf73ed4013135</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-24 21:27:29</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>
